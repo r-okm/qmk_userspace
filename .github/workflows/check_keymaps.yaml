@@ -1,0 +1,18 @@
+name: Check keymap diagrams
+
+# No path filter: the diagrams depend on several keymap sources, and a filter could miss one
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Check that docs/keymaps is up to date
+        run: python3 tools/gen_keymaps.py --check
