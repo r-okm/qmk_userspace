@@ -11,7 +11,8 @@
 図の読み方:
     上段      キー。OS が JIS 配列の設定のときに入力される文字を表示する
     下段      同時に押される修飾 (C- S- A- W-)、またはホールド時の動作 (Alt、L1 など)
-    L1        押しているあいだレイヤー 1 になる
+    L1        押しているあいだレイヤー 1 になる。下段が To なら、押すとレイヤー 1 に移り、離しても戻らない
+    MsUp など マウスカーソルの移動。Clk1 は左クリック、Clk2 は右クリック、WhUp と WhDn はホイール
     ___  xx   透過 (KC_TRNS) と無効 (KC_NO)
     Yen       円記号。KC_RO の \\ と区別するため、文字ではなく名前で表示する
 
@@ -165,7 +166,7 @@ KEYBOARDS = [
         format="keymap_c",
         layout=CRKBD_LAYOUT,
         layout_name="LAYOUT_split_3x6_3",
-        layers=("qwerty", "fn", "number", "device"),
+        layers=("qwerty", "fn", "number", "device", "starrail"),
         custom=R_OKM_KEYCODES,
     ),
     Keyboard(
@@ -209,6 +210,8 @@ BASIC_LABELS = {
     "KC_APP": "App", "KC_CAPS": "Caps", "KC_PSCR": "PScr",
     "KC_GRV": "ZkHk", "KC_INT2": "Kana", "KC_INT4": "Henk", "KC_INT5": "Mhen",
     "QK_BOOT": "Boot",
+    "MS_UP": "MsUp", "MS_DOWN": "MsDn", "MS_LEFT": "MsLt", "MS_RGHT": "MsRt", "MS_BTN1": "Clk1", "MS_BTN2": "Clk2",
+    "MS_WHLU": "WhUp", "MS_WHLD": "WhDn",
     **{f"KC_{c}": c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ"},
     **{f"KC_F{n}": f"F{n}" for n in range(1, 25)},
 }
@@ -298,6 +301,8 @@ class Labeler:
         name, args = self._parse_call(keycode)
         if name == "MO" and len(args) == 1:
             return self._layer(args[0]), ""
+        if name == "TO" and len(args) == 1:
+            return self._layer(args[0]), "To"
         if name == "LT" and len(args) == 2:
             return self._basic_label(args[1]), self._layer(args[0])
         if name == "MT" and len(args) == 2:
