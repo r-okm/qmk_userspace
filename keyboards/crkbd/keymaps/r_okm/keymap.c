@@ -107,7 +107,7 @@ static void update_mouse_speed(uint16_t keycode, bool pressed) {
         default:
             return;
     }
-    mk_max_speed = horizontal_keys ? MOUSEKEY_MAX_SPEED : MOUSE_VERTICAL_SPEED;
+    mk_max_speed = horizontal_keys ? MOUSEKEY_MAX_SPEED : MOUSE_VERTICAL_MAX_SPEED;
 }
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
