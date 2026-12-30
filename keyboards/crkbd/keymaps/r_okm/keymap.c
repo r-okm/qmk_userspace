@@ -26,7 +26,6 @@ enum layer_NUMBER {
 
 #include QMK_KEYBOARD_H
 #include "r_okm.h"
-#include "mousekey.h"
 #include "keymap_japanese.h"  // For JP_ keycodes
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
@@ -98,25 +97,6 @@ combo_t key_combos[] = {
     COMBO(starrail_combo, TO(_STARRAIL)),
 };
 
-// QMK has a single cursor speed for both axes, so diagonal moves use the horizontal one
-static void update_mouse_speed(uint16_t keycode, bool pressed) {
-    static uint8_t horizontal_keys = 0;
-
-    switch (keycode) {
-        case MS_LEFT:
-        case MS_RGHT:
-            horizontal_keys += pressed ? 1 : -1;
-            break;
-        case MS_UP:
-        case MS_DOWN:
-            break;
-        default:
-            return;
-    }
-    mk_max_speed = horizontal_keys ? MOUSEKEY_MAX_SPEED : MOUSE_VERTICAL_MAX_SPEED;
-}
-
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    update_mouse_speed(keycode, record->event.pressed);
     return process_record_user_r_okm(keycode, record);
 }
