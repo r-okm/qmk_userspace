@@ -3,8 +3,8 @@ crkbd  3:DEVICE
 |xx  |xx  |xx  |xx  |xx  |xx  |              |xx  |xx  |xx  |xx  |xx  |Boot|
 |    |    |    |    |    |    |              |    |    |    |    |    |    |
 +----+----+----+----+----+----+              +----+----+----+----+----+----+
-|xx  |xx  |xx  |xx  |xx  |xx  |              |L4  |xx  |xx  |xx  |xx  |xx  |
-|    |    |    |    |    |    |              |To  |    |    |    |    |    |
+|xx  |xx  |xx  |xx  |xx  |xx  |              |xx  |xx  |xx  |xx  |xx  |xx  |
+|    |    |    |    |    |    |              |    |    |    |    |    |    |
 +----+----+----+----+----+----+              +----+----+----+----+----+----+
 |xx  |xx  |xx  |xx  |xx  |xx  |              |xx  |xx  |xx  |xx  |xx  |Del |
 |    |    |    |    |    |    |              |    |    |    |    |    |C-A-|
