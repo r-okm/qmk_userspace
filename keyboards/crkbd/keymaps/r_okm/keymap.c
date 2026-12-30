@@ -91,8 +91,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   )
 };
 
-// J+K enters _STARRAIL. Only _QWERTY has both keycodes, so the combo does not fire on the other layers
-const uint16_t PROGMEM starrail_combo[] = {KC_J, KC_K, COMBO_END};
+// H+J enters _STARRAIL. Only _QWERTY has both keycodes, so the combo does not fire on the other layers
+const uint16_t PROGMEM starrail_combo[] = {KC_H, KC_J, COMBO_END};
 combo_t key_combos[] = {
     COMBO(starrail_combo, TO(_STARRAIL)),
 };
